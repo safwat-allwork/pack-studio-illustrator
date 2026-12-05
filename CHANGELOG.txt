@@ -1,0 +1,126 @@
+FV Pack Studio 1.2 - Illustrator extension (original code)
+==========================================================
+Dieline generator: 6 styles (FEFCO 0201 RSC, 0203 FOL, 0200 HSC, tuck-end
+straight/reverse, open sleeve) with board-thickness compensation.
+Print marks and bleed, sheet imposition, align/distribute/grid copy, preflight,
+Tools tab (tag cut/crease, DXF import, EAN-13 barcode, CSV variants, basic trap,
+black overprint, ink list), folding 3D preview with automatic artwork wrap,
+SVG/DXF export. Arabic + English interface (button at the top of the panel).
+
+INSTALL
+ Windows: double-click install\Install-Windows.bat
+ Mac:     right-click install/Install-Mac.command > Open
+ Restart Illustrator, then Window > Extensions > "FV Pack Studio".
+ (The installer sets PlayerDebugMode, needed for unsigned extensions.)
+
+PYTHON TOOLS (optional, Python 3, no packages needed)
+ python python/fvp_tools.py dieline --type rsc --L 200 --W 120 --H 150 --thick 3 --out box
+   (types: rsc fol hsc tuck rte sleeve)
+ python python/fvp_tools.py impose --w 200 --h 120 --sheet 700x1000
+ python python/fvp_tools.py cost --w 90 --h 55 --qty 5000 --sheet-price 8.5
+
+NOT INCLUDED (see manual section 10 and the study PDF)
+ Realistic rendering/foil/UV, 3D PDF/GLB export, ARD files, automatic trapping,
+ cylinders/sleeves/flexibles, mailer boxes with locking bottoms.
+
+STATUS
+ NOT yet tested inside Illustrator. Geometry and panel were run and checked
+ outside Illustrator; host.jsx only passed a syntax check. See the Arabic
+ manual (section 10). Try on a copy of a file first.
+ Original work, no code copied from other projects (ideas only; licenses are
+ listed in the study). Not affiliated with or derived from Esko software.
+
+CHANGES IN 1.2 (after a first external code review)
+ - manifest now loads host/host.jsx (ScriptPath was missing); Illustrator 23+.
+ - Fixed CSV-variants infinite loop, NaN JSON for Lab/Pantone inks, locked layers,
+   preflight logic/keys, tag Cut/Crease in groups, bleed guide, barcode layout.
+ - Dielines are one closed cut contour; sleeve/HSC/tuck edges are cuts; glue 30 mm.
+ - DXF reader: ARC, CIRCLE, SPLINE, bulges, units. Python tool uses the same geometry.
+ Still never run inside Illustrator.
+
+CHANGES IN 1.6 (batch 1, closure engine)
+ - New file js/closures.js: one carton body with any TOP + BOTTOM closure (tuck, round tuck, thumb notch,
+   hang-tab with hole, slotted, full flaps, overlap 0202, crash-lock, open) and a window option.
+ - 17 closure combinations + 6 window cartons, in two new groups at the end of the style list.
+ - Checked outside Illustrator only: closed single contour, no self-crossing, holes valid, finite numbers,
+   at 3 box sizes each. Crash-lock diagonals and hang tab are our own construction: make a paper mock-up.
+ - 3D preview shows the body panels only for these styles (flaps not folded in 3D yet).
+ - host.jsx unchanged from 1.5 (no new Illustrator-side code).
+
+CHANGES IN 1.6.1 (batch 2)
+ - New file js/batch2.js (own code), 5 new groups at the end of the style list, 18 styles:
+   trays (double-wall, hand holes, finger notch, low front), boxes with separate lid (shallow/deep/shoe/notch),
+   storage boxes (hand holes, double-wall), rigid base+lid layout (wrap sheets + grayboard pieces),
+   inserts (divider grids 2x2, 3x2, 3x3, 4x3, 6x1, U-fold insert).
+ - Checked outside Illustrator only (closed contours, no self-crossing, finite numbers, 3 box sizes). Paper mock-up first.
+ - 3D preview is flat for these styles. Rigid output = wrap sheets (cut) + board pieces; no magnetic flip-top/drawer/shoulder yet.
+
+CHANGES IN 1.6.2 (batch 3)
+ - New file js/batch3.js (needs batch2.js), 5 new groups, 18 styles: sleeves (window, thumb notch), envelopes (round flap,
+   wallet, catalog, window), paper bags (die-cut handle, no handle, window variants), folders (1 pocket, 2 pockets,
+   2 pockets + business-card slits; W x H = page width x height), display trays with header (plain, finger scoop, hand holes).
+ - Header trays: batch2 tray() now accepts a header (back wall extension). Existing batch 2 styles unchanged.
+ - Checked outside Illustrator only. Paper mock-up first. 3D preview is flat for these styles.
+
+CHANGES IN 1.6.3
+ - Fixed: red box showing "w_display" (and w_window, w_rigid, w_insert, w_folder) when drawing batch 1-3 styles. Cause: informational
+   warning codes had no translated text in the panel. They are removed; only dims/glue/slot/taper warnings remain.
+ - Audit: all 84 catalogue styles built at 5 sizes (incl. tiny/zero thickness): no exceptions, every warning has a panel translation.
+
+CHANGES IN 1.6.4 (batch 4)
+ - New js/batch4.js (needs closures, batch2, batch3). 15 new styles in 5 groups: carry-handle top boxes (+ auto-lock bottom, slotted, window),
+   drawer box + sleeve (+ window), flip-top rigid with hinge (wrap sheet + grayboard pieces), folded paper (half, C, Z, gate, accordion),
+   rope-handle bag with stiffeners, bag with handle patches. Lid boxes with window (2). "Crash-lock" labels now read auto/crash-lock.
+ - Audit: 99 styles x 6 sizes built outside Illustrator: no exceptions, closed contours, finite numbers, warnings translatable.
+   Known old issue (v1.5 style 'pizza'): self-crossing outline at very narrow sizes (W=25 with H=100).
+
+CHANGES IN 1.6.5 (batch 5)
+ - New js/batch5.js. 28 new styles in 4 groups: FEFCO-type extras (0207, 0215, 0312, 0412, 0422, 0429, 0439, 0840), carriers and beverage (6-pack carrier,
+   capsule box, gable milk carton, cup holder), special bags/boxes (hexagon and octagon bags, buckle-bottom, tear-strip courier box, house box),
+   doors and closures (double-door, sliding surprise box, side-opening unequal doors, hanging flip-top window, arc lids, buttonhole, flip-top, shoulder-neck rigid).
+ - ALL batch 5 styles are original approximations, tested only outside Illustrator (geometry audit + drawing). Make a white-board paper proof first.
+   FEFCO 0215, 0412, 0439 and 0840 are our own interpretation of the code names, not confirmed standard drawings.
+ - Audit: 127 styles x 6 sizes: no exceptions; only the old v1.5 'pizza' self-crossing remains.
+
+CHANGES IN 1.6.6 (batch 6)
+ - New js/batch6.js (needs closures, batch2 to batch5; closures.js has 5 new presets). 97 new styles: the full FEFCO code list from the Pacdora FEFCO category (names read only),
+   one entry per code. Each code is built from one of our own constructions; the English name says "built as ..." where several codes share one construction.
+ - Basic 02xx/03xx/04xx/07xx codes follow the usual definitions. Codes marked (تقديري) are our reading of the code name only: make a paper proof first.
+ - Tested only outside Illustrator (audit of 224 styles x 6 sizes).
+ - Batch 7 (also in 1.6.6): js/batch7.js, 16 folding-box variants: tear line, buckle slits, lock tab, zipper strip on flip-top and tuck boxes, tissue box, neck-lock, fry box, burger clamshell, hanging prism tubes.
+   Decorations are placed by rule on our own blanks. Paper proof first.
+
+CHANGES IN 1.10.0
+ Mailer tear strip (two dashed perforation lines 16 mm apart on the lid, 23 mm from the edge, 20 degree end). Estimate, untested inside Illustrator.
+
+CHANGES IN 1.9.1
+ Mailer edge styles (thumb notch, tab lock, handle) and a two-piece RSC (no glue flap). Estimates, untested inside Illustrator.
+
+CHANGES IN 1.9.0
+ Parts: pick Top and Bottom closure independently on the carton body (14 kinds incl. tuck, reverse tuck, round, thumb notch, hang tab, auto-lock, buckle, slotted, full flaps, flip, arc, house).
+ Hand holes option (slot length) for RSC / HSC / FOL.
+ Estimates only, untested inside Illustrator. Not built: mailer edge styles (thumb notch, tab lock, handle), RSC two-piece, tear strip, Inner/Outer size modes, snap-lock bottom as its own shape.
+
+CHANGES IN 1.8.0
+ Window option on EVERY box style (dieline tab): 11 shapes, size %, offset %, film patch size note.
+   The window goes in the largest panel the program can find (nothing copied from any site).
+ Dieline info under the preview: cut length, crease length, sheet size.
+ New styles (batch 10, estimates): triangular / pentagonal / hexagonal / heptagonal / octagonal prism boxes (polygon caps + tuck tab), rectangular-base pyramid,
+   sphere petal net (10 petals default, glue flap 0.0548 x diameter).
+ NOT built yet: Inner/Outer size modes, automatic flap values from L/W/H, polygonal lid-and-tray boxes, hanger tab on every style.
+ Untested inside Illustrator. Node geometry tests + SVG renders only.
+
+CHANGES IN 1.7.0 (new tab: File prep / تجهيز الملف)
+ Release All, dieline cleaner (hidden locked original copy kept), fit artboard to dieline,
+ auto bleed +1 cm round-join, 3 mm safe-area check, K100 overprint, print-side note,
+ Client/Montage/Die-cut layer template, step-and-repeat montage (head-to-head / tail-to-tail).
+ Written without Illustrator access: syntax-checked only, NOT tested inside Illustrator. Try on a copy.
+
+CHANGES IN 1.6.7 (batches 7, 8, 9: whole Pacdora category list)
+ - js/batch7.js, batch8.js, batch9.js. Total about 334 styles. New groups: folding-box variants; polygon trays and prism boxes (3 to 8 sides), lid+base polygon boxes,
+   pyramids, star boxes, tetra/octa/icosa/dodecahedron nets, sphere (8 gores), cone; tags, labels, cards, bookmarks, folded cards, roll-fold brochures;
+   flat layouts of 7 pouch types; envelopes (pointed, butterfly, heart, tear strip, hang hole); folders (1, 2 pockets, arc, lock, slot, 3-flap, open);
+   inserts (hole inserts, block, card holder, wallet, corner buffer); cube net; tapered tube and flared trays; 4-cell and 3-cell trays; 2 and 3 tier display;
+   mortise-lock, finger-buckle and side-zipper tuck boxes; tree, fish, I-beam, dome-roof (guesses).
+ - docs/coverage_map.csv: every Pacdora title in all 21 categories matched by KEYWORD to the closest style we have. It is a keyword match, not a title-by-title check.
+ - Tested only outside Illustrator (audit of all styles x 6 sizes). Known narrow-size self-crossings: v1.5 pizza, b9_fish. All batch 7-9 styles need paper proof.
