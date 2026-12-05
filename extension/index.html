@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>FV Pack Studio</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+window.__fvpErr = [];
+window.onerror = function (m, u, l, c, e) {
+  window.__fvpErr.push(String(m) + ' @ ' + String(u).split('/').slice(-2).join('/') + ':' + l + (c ? ':' + c : '') + (e && e.stack ? ' | ' + String(e.stack).split('\n').slice(0, 3).join(' / ') : ''));
+  try { showDiag(); } catch (x) {}
+};
+function showDiag() {
+  var d = document.getElementById('fvpdiag'); if (!d) return;
+  d.style.display = 'block'; d.textContent = 'FV DEBUG v1.10.0\n' + navigator.userAgent + '\n' + window.__fvpErr.join('\n');
+}
+</script>
+</head>
+<body>
+<pre id="fvpdiag" style="display:none;white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;background:#400;color:#fff;font:11px monospace;padding:8px;margin:0;user-select:text"></pre>
+<header>
+  <div class="brand"><span class="logo">FV</span><div><b data-i="title"></b><small data-i="subtitle"></small></div></div>
+  <button id="langBtn" class="lang" title="Language / اللغة">EN</button>
+</header>
+<nav id="tabs"></nav>
+<div id="status" class="status"></div>
+
+<main>
+<!-- 1 Dieline -->
+<section id="t-dieline">
+  <h3 data-i="h_dieline"></h3>
+  <p class="hint" data-i="d_dieline"></p>
+  <label><span data-i="f_type"></span>
+    <select id="dl_type"><option value="rsc" data-i="o_rsc"></option><option value="fol" data-i="o_fol"></option><option value="hsc" data-i="o_hsc"></option><option value="tuck" data-i="o_tuck"></option><option value="rte" data-i="o_rte"></option><option value="sleeve" data-i="o_sleeve"></option></select></label>
+  <div class="grid3">
+    <label><span data-i="f_L"></span><input type="number" id="dl_L" value="200" min="10"></label>
+    <label><span data-i="f_W"></span><input type="number" id="dl_W" value="120" min="10"></label>
+    <label><span data-i="f_H"></span><input type="number" id="dl_H" value="150" min="10"></label>
+  </div>
+  <div class="grid3">
+    <label><span data-i="f_glue"></span><input type="number" id="dl_glue" value="30"></label>
+    <label><span data-i="f_slot"></span><input type="number" id="dl_slot" value="6"></label>
+    <label><span data-i="f_tuck"></span><input type="number" id="dl_tuck" value="18"></label>
+  </div>
+  <div class="grid2">
+    <label><span data-i="f_thick"></span><input type="number" id="dl_thick" value="0" step="0.5" min="0"></label>
+    <label><span data-i="f_margin2"></span><input type="number" id="dl_margin" value="15"></label>
+  </div>
+  <h4 data-i="h_parts"></h4><p class="hint" data-i="d_parts"></p>
+  <div class="grid2"><label><span data-i="f_top"></span><select id="dl_top"><option value="std" data-i="pt_std"></option><option value="tuck" data-i="pt_tuck"></option><option value="rte" data-i="pt_rte"></option><option value="round" data-i="pt_round"></option><option value="notch" data-i="pt_notch"></option><option value="hang" data-i="pt_hang"></option><option value="crash" data-i="pt_crash"></option><option value="buckle" data-i="pt_buckle"></option><option value="slot" data-i="pt_slot"></option><option value="full" data-i="pt_full"></option><option value="open" data-i="pt_open"></option><option value="flip" data-i="pt_flip"></option><option value="arc" data-i="pt_arc"></option><option value="house" data-i="pt_house"></option><option value="ovl" data-i="pt_ovl"></option></select></label><label><span data-i="f_bot"></span><select id="dl_bot"><option value="std" data-i="pt_std"></option><option value="tuck" data-i="pt_tuck"></option><option value="rte" data-i="pt_rte"></option><option value="round" data-i="pt_round"></option><option value="notch" data-i="pt_notch"></option><option value="hang" data-i="pt_hang"></option><option value="crash" data-i="pt_crash"></option><option value="buckle" data-i="pt_buckle"></option><option value="slot" data-i="pt_slot"></option><option value="full" data-i="pt_full"></option><option value="open" data-i="pt_open"></option><option value="flip" data-i="pt_flip"></option><option value="arc" data-i="pt_arc"></option><option value="house" data-i="pt_house"></option><option value="ovl" data-i="pt_ovl"></option></select></label></div>
+  <div class="grid2"><label class="chk"><input type="checkbox" id="dl_hand"><span data-i="f_hand"></span></label><label><span data-i="f_sw"></span><input type="number" id="dl_sw" value="90" min="20"></label></div>
+  <h4 data-i="h_edge"></h4><p class="hint" data-i="d_edge"></p>
+  <label><span data-i="f_edge"></span><select id="dl_edge"><option value="std" data-i="ed_std"></option><option value="thumb" data-i="ed_thumb"></option><option value="tab" data-i="ed_tab"></option><option value="handle" data-i="ed_handle"></option><option value="tear" data-i="ed_tear"></option></select></label>
+  <div class="grid2"><label><span data-i="f_ka"></span><input type="number" id="dl_ka" value="7.5" step="0.5"></label><label><span data-i="f_sw1"></span><input type="number" id="dl_sw1" value="126"></label></div>
+  <div class="grid2"><label><span data-i="f_sw5"></span><input type="number" id="dl_sw5" value="120"></label><label><span data-i="f_tr1"></span><input type="number" id="dl_tr1" value="20"></label></div>
+  <h4 data-i="h_win"></h4>
+  <label><span data-i="f_win"></span><select id="dl_win"><option value="none" data-i="wn_none"></option><option value="rect" data-i="wn_rect"></option><option value="round" data-i="wn_round"></option><option value="oval" data-i="wn_oval"></option><option value="circle" data-i="wn_circle"></option><option value="arch" data-i="wn_arch"></option><option value="hex" data-i="wn_hex"></option><option value="diamond" data-i="wn_diamond"></option><option value="heart" data-i="wn_heart"></option><option value="star" data-i="wn_star"></option><option value="house" data-i="wn_house"></option><option value="cross" data-i="wn_cross"></option></select></label>
+  <div class="grid2"><label><span data-i="f_winw"></span><input type="number" id="dl_winw" value="60" min="10" max="90"></label><label><span data-i="f_winh"></span><input type="number" id="dl_winh" value="60" min="10" max="90"></label></div>
+  <div class="grid2"><label><span data-i="f_winx"></span><input type="number" id="dl_winx" value="0" min="-100" max="100"></label><label><span data-i="f_winy"></span><input type="number" id="dl_winy" value="0" min="-100" max="100"></label></div>
+  <p class="hint" data-i="d_win"></p>
+  <div class="dim" id="dl_dim"></div>
+  <div class="note" id="dl_info" style="font-size:11px;opacity:.9"></div>
+  <div class="note" id="dl_fit" style="font-size:11px;opacity:.8"></div>
+  <div id="dl_svg" class="svgbox"></div>
+  <label class="chk"><input type="checkbox" id="dl_new" checked><span data-i="f_newdoc"></span></label>
+  <label class="chk"><input type="checkbox" id="dl_dims" checked><span data-i="f_dims"></span></label>
+  <button class="primary" id="dl_go" data-i="b_dieline"></button>
+  <div class="grid2"><button id="dl_svgb" data-i="save_svg"></button><button id="dl_dxfb" data-i="save_dxf"></button></div>
+</section>
+
+<!-- 2 Marks -->
+<section id="t-marks">
+  <h3 data-i="h_marks"></h3>
+  <p class="hint" data-i="d_marks"></p>
+  <label><span data-i="f_source"></span>
+    <select id="mk_source"><option value="artboard" data-i="o_artboard"></option><option value="selection" data-i="o_selection"></option></select></label>
+  <div class="grid3">
+    <label><span data-i="f_off"></span><input type="number" id="mk_off" value="3"></label>
+    <label><span data-i="f_len"></span><input type="number" id="mk_len" value="5"></label>
+    <label><span data-i="f_bleed"></span><input type="number" id="mk_bleed" value="3"></label>
+  </div>
+  <label class="chk"><input type="checkbox" id="mk_reg" checked><span data-i="f_reg"></span></label>
+  <label class="chk"><input type="checkbox" id="mk_bar" checked><span data-i="f_bar"></span></label>
+  <label class="chk"><input type="checkbox" id="mk_info" checked><span data-i="f_info"></span></label>
+  <label class="chk"><input type="checkbox" id="mk_fit" checked><span data-i="f_fit"></span></label>
+  <button class="primary" id="mk_go" data-i="b_marks"></button>
+  <hr>
+  <h4 data-i="h_bleed"></h4>
+  <label class="chk"><input type="checkbox" id="bl_guide" checked><span data-i="f_blguide"></span></label>
+  <label class="chk"><input type="checkbox" id="bl_cover"><span data-i="f_blcover"></span></label>
+  <button id="bl_go" data-i="b_bleed"></button>
+</section>
+
+<!-- 3 Imposition -->
+<section id="t-impose">
+  <h3 data-i="h_impose"></h3>
+  <p class="hint" data-i="d_impose"></p>
+  <div class="grid2">
+    <label><span data-i="f_sheetW"></span><input type="number" id="im_w" value="700"></label>
+    <label><span data-i="f_sheetH"></span><input type="number" id="im_h" value="1000"></label>
+  </div>
+  <div class="grid2">
+    <label><span data-i="f_margin"></span><input type="number" id="im_m" value="10"></label>
+    <label><span data-i="f_gutter"></span><input type="number" id="im_g" value="4"></label>
+  </div>
+  <div class="presets" id="im_presets"></div>
+  <label class="chk"><input type="checkbox" id="im_rot" checked><span data-i="f_autorot"></span></label>
+  <label class="chk"><input type="checkbox" id="im_marks" checked><span data-i="f_cellmarks"></span></label>
+  <div class="dim" id="im_calc"></div>
+  <button class="primary" id="im_go" data-i="b_impose"></button>
+</section>
+
+<!-- 4 Align -->
+<section id="t-align">
+  <h3 data-i="h_align"></h3>
+  <p class="hint" data-i="d_align"></p>
+  <label><span data-i="f_alignto"></span>
+    <select id="al_to"><option value="selection" data-i="o_selection"></option><option value="artboard" data-i="o_artboard"></option></select></label>
+  <div class="btns6" id="al_btns"></div>
+  <div class="grid3">
+    <label><span data-i="f_gap"></span><input type="number" id="al_gap" data-ph="auto"></label>
+    <button id="al_dh" data-i="b_disth"></button>
+    <button id="al_dv" data-i="b_distv"></button>
+  </div>
+  <hr>
+  <h4 data-i="h_grid"></h4>
+  <div class="grid2">
+    <label><span data-i="f_nx"></span><input type="number" id="gr_nx" value="3" min="1"></label>
+    <label><span data-i="f_ny"></span><input type="number" id="gr_ny" value="2" min="1"></label>
+  </div>
+  <div class="grid2">
+    <label><span data-i="f_gapx"></span><input type="number" id="gr_gx" value="5"></label>
+    <label><span data-i="f_gapy"></span><input type="number" id="gr_gy" value="5"></label>
+  </div>
+  <button class="primary" id="gr_go" data-i="b_grid"></button>
+</section>
+
+<!-- 5 Preflight -->
+<section id="t-pre">
+  <h3 data-i="h_pre"></h3>
+  <p class="hint" data-i="d_pre"></p>
+  <button class="primary" id="pf_go" data-i="b_pre"></button>
+  <ul id="pf_list" class="pf"></ul>
+</section>
+
+<!-- 6 3D -->
+<section id="t-mine"></section>
+
+<section id="t-3d">
+  <h3 data-i="h_3d"></h3>
+  <p class="hint" data-i="d_3d"></p>
+  <div class="scene" id="scene"><div class="gshadow"></div><div class="box" id="box"></div></div>
+  <div class="dim" id="p3_info"></div>
+  <label><span><span data-i="f_fold"></span> <b id="p3_foldv">100%</b></span><input type="range" id="p3_fold" min="0" max="100" value="100"></label>
+  <label><span data-i="f_mat"></span><select id="p3_mat"><option value="white" data-i="mat_white"></option><option value="kraft" data-i="mat_kraft"></option><option value="gloss" data-i="mat_gloss"></option></select></label>
+  <label><span data-i="f_color"></span><input type="color" id="p3_color" value="#f4efe6"></label>
+  <label><span data-i="f_dmargin"></span><input type="number" id="p3_margin" value="15"></label>
+  <button class="primary" id="p3_art" data-i="b_wrap"></button>
+  <div class="grid2"><button id="p3_file" data-i="b_file"></button><button id="p3_fit" data-i="b_fit"></button></div>
+  <input type="file" id="p3_input" accept="image/*" hidden>
+  <button id="p3_anim" data-i="b_anim"></button>
+  <div class="grid2"><button id="p3_reset" data-i="b_reset"></button><button id="p3_spin" data-i="b_spin"></button></div>
+</section>
+
+<!-- 6b Tools -->
+<section id="t-tools">
+  <h3 data-i="h_tools"></h3>
+  <h4 data-i="h_tag"></h4><p class="hint" data-i="d_tag"></p>
+  <div class="grid2"><button id="tg_cut" data-i="b_tagcut"></button><button id="tg_crease" data-i="b_tagcrease"></button></div>
+  <hr><h4 data-i="h_dxfin"></h4><p class="hint" data-i="d_dxfin"></p>
+  <button id="dx_go" data-i="b_dxfin"></button><input type="file" id="dx_input" accept=".dxf" hidden>
+  <hr><h4 data-i="h_bar"></h4>
+  <div class="grid3">
+    <label><span data-i="f_code"></span><input type="text" id="bc_code" value="629100000001"></label>
+    <label><span data-i="f_mod"></span><input type="number" id="bc_mod" value="0.33" step="0.01"></label>
+    <label><span data-i="f_bh"></span><input type="number" id="bc_h" value="22.85" step="0.1"></label>
+  </div>
+  <button id="bc_go" data-i="b_bar"></button>
+  <hr><h4 data-i="h_var"></h4><p class="hint" data-i="d_var"></p>
+  <textarea id="vr_csv" rows="4" class="ta">name,size
+Alpha,100 g
+Beta,200 g</textarea>
+  <label><span data-i="f_gapv"></span><input type="number" id="vr_gap" value="10"></label>
+  <div class="grid2"><button id="vr_file" data-i="b_csv"></button><button class="primary" id="vr_go" data-i="b_var"></button></div>
+  <input type="file" id="vr_input" accept=".csv,.txt" hidden>
+  <hr><h4 data-i="h_trap"></h4><p class="hint" data-i="d_trap"></p>
+  <div class="grid2"><label><span data-i="f_trapw"></span><input type="number" id="tr_w" value="0.1" step="0.05"></label><button id="tr_go" data-i="b_trap"></button></div>
+  <button id="bo_go" data-i="b_blackover"></button>
+  <hr><h4 data-i="h_inks"></h4>
+  <button id="ik_go" data-i="b_inks"></button><ul id="ik_list" class="pf"></ul>
+</section>
+
+<!-- 7 About -->
+<!-- 6c File prep -->
+<section id="t-prep">
+  <h3 data-i="h_prep"></h3><p class="hint" data-i="d_prep"></p>
+  <h4 data-i="h_p1"></h4><p class="hint" data-i="d_p1"></p>
+  <div class="grid2"><button id="pp_rel" data-i="b_p1"></button><button id="pp_clean" data-i="b_p2"></button></div>
+  <h4 data-i="h_p3"></h4>
+  <label><span data-i="f_pmg"></span><input id="pp_mg" type="number" value="0" step="1"></label>
+  <button id="pp_fit" data-i="b_p3"></button>
+  <h4 data-i="h_p4"></h4><p class="hint" data-i="d_p4"></p>
+  <label><span data-i="f_pbl"></span><input id="pp_bl" type="number" value="10" step="1"></label>
+  <button id="pp_bleed" data-i="b_p4"></button>
+  <h4 data-i="h_p5"></h4><p class="hint" data-i="d_p5"></p>
+  <label><span data-i="f_psf"></span><input id="pp_sf" type="number" value="3" step="0.5"></label>
+  <button id="pp_safe" data-i="b_p5"></button>
+  <h4 data-i="h_p6"></h4><p class="hint" data-i="d_p6"></p>
+  <button id="pp_blk" data-i="b_p6"></button>
+  <h4 data-i="h_p7"></h4><p class="hint" data-i="d_p7"></p>
+  <div class="grid2"><button id="pp_side" data-i="b_p7"></button><button id="pp_lay" data-i="b_p8"></button></div>
+  <h4 data-i="h_p9"></h4><p class="hint" data-i="d_p9"></p>
+  <div class="grid2"><label><span data-i="f_pc"></span><input id="pp_c" type="number" value="2" min="1"></label><label><span data-i="f_pr"></span><input id="pp_r" type="number" value="2" min="1"></label></div>
+  <div class="grid2"><label><span data-i="f_pgx"></span><input id="pp_gx" type="number" value="3" step="0.5"></label><label><span data-i="f_pgy"></span><input id="pp_gy" type="number" value="3" step="0.5"></label></div>
+  <label><span data-i="f_pmode"></span><select id="pp_mode"><option value="hh" data-i="o_hh"></option><option value="tt" data-i="o_tt"></option><option value="none" data-i="o_nn"></option></select></label>
+  <button id="pp_mont" data-i="b_p9"></button>
+  <p class="hint" data-i="d_ptest"></p>
+</section>
+<section id="t-about">
+  <h3 data-i="h_about"></h3>
+  <p data-i="a_text"></p>
+  <ul class="feat" id="feat"></ul>
+  <p class="hint" data-i="a_note"></p>
+</section>
+</main>
+<script src="js/geometry.js" onerror="window.__fvpErr.push('load failed: js/geometry.js');showDiag()"></script>
+<script src="js/styles.js" onerror="window.__fvpErr.push('load failed: js/styles.js');showDiag()"></script>
+<script src="js/closures.js" onerror="window.__fvpErr.push('load failed: js/closures.js');showDiag()"></script>
+<script src="js/batch2.js" onerror="window.__fvpErr.push('load failed: js/batch2.js');showDiag()"></script>
+<script src="js/batch3.js" onerror="window.__fvpErr.push('load failed: js/batch3.js');showDiag()"></script>
+<script src="js/batch4.js" onerror="window.__fvpErr.push('load failed: js/batch4.js');showDiag()"></script>
+<script src="js/batch5.js" onerror="window.__fvpErr.push('load failed: js/batch5.js');showDiag()"></script>
+<script src="js/batch6.js" onerror="window.__fvpErr.push('load failed: js/batch6.js');showDiag()"></script>
+<script src="js/batch7.js" onerror="window.__fvpErr.push('load failed: js/batch7.js');showDiag()"></script>
+<script src="js/batch8.js" onerror="window.__fvpErr.push('load failed: js/batch8.js');showDiag()"></script>
+<script src="js/batch9.js" onerror="window.__fvpErr.push('load failed: js/batch9.js');showDiag()"></script>
+<script src="js/batch10.js" onerror="window.__fvpErr.push('load failed: js/batch10.js');showDiag()"></script>
+<script src="js/batch11.js" onerror="window.__fvpErr.push('load failed: js/batch11.js');showDiag()"></script>
+<script src="js/batch12.js" onerror="window.__fvpErr.push('load failed: js/batch12.js');showDiag()"></script>
+<script src="js/library.js" onerror="window.__fvpErr.push('load failed: js/library.js');showDiag()"></script>
+<script src="js/app.js" onerror="window.__fvpErr.push('load failed: js/app.js');showDiag()"></script>
+<script>setTimeout(function () { if (!window.__fvpReady) { window.__fvpErr.push('panel did not finish starting (FVGeo=' + typeof window.FVGeo + ')'); showDiag(); } }, 1500);</script>
+</body>
+</html>
